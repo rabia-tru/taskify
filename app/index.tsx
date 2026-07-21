@@ -1,10 +1,10 @@
 import { StatusBar } from "expo-status-bar";
 import React, { useState } from "react";
-import { Image, Modal, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Alert, Image, Modal, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 // Components Imports (Correct Relative Paths)
-import { useGoals } from "./_context/GoalsContext";
+import { useGoals } from "../context/GoalsContext";
 import CalendarStrip from "./components/CalendarStrip";
 import Header from "./components/Header";
 import TaskList from "./components/TaskList";
@@ -12,6 +12,24 @@ import TaskList from "./components/TaskList";
 export default function Index() {
   const insets = useSafeAreaInsets();
   const { tasks, addTask, toggleTaskComplete, deleteTask } = useGoals();
+  
+  const handleDeleteTask = (id: string, title: string) => {
+    Alert.alert(
+      'Delete Task',
+      `Are you sure you want to delete "${title}"?`,
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel'
+        },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: () => deleteTask(id)
+        }
+      ]
+    );
+  };
   
   const [selectedDate, setSelectedDate] = useState('2026-07-20');
   const [modalVisible, setModalVisible] = useState(false);
@@ -56,7 +74,7 @@ export default function Index() {
           <TaskList 
             tasks={todayTasks} 
             onToggleComplete={toggleTaskComplete}
-            onDeleteTask={deleteTask}
+            onDeleteTask={handleDeleteTask}
           /> 
         ) : (
           <View style={styles.emptyContainer}>

@@ -14,7 +14,7 @@ interface Task {
 interface TaskListProps {
   tasks: Task[];
   onToggleComplete: (id: string) => void;
-  onDeleteTask: (id: string) => void;
+  onDeleteTask: (id: string, title: string) => void;
 }
 
 export default function TaskList({ tasks, onToggleComplete, onDeleteTask }: TaskListProps) {
@@ -39,7 +39,7 @@ export default function TaskList({ tasks, onToggleComplete, onDeleteTask }: Task
       </TouchableOpacity>
       <TouchableOpacity 
         style={styles.deleteButton}
-        onPress={() => onDeleteTask(item.id)}
+        onPress={() => onDeleteTask(item.id, item.title)}
       >
         <Ionicons name="close" size={20} color="#FF6C22" />
       </TouchableOpacity>

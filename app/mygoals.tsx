@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Task, useGoals } from './_context/GoalsContext';
+import { Task, useGoals } from '../context/GoalsContext';
 
 export default function MyGoalsScreen() {
   const insets = useSafeAreaInsets();

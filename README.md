@@ -1,50 +1,215 @@
-# Welcome to your Expo app 👋
+# 📋 Taskify - Task Management App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A full-stack task management application built with React Native (Expo) and Node.js.
 
-## Get started
+## ✨ Features
 
-1. Install dependencies
+- ✅ Add, edit, and delete tasks
+- ✅ Mark tasks as complete/incomplete
+- ✅ Calendar strip for date selection
+- ✅ Filter goals by status (All, Active, Completed)
+- ✅ Explore goal templates by category
+- ✅ Real-time sync across screens
+- ✅ Optimistic UI updates
+- ✅ Dark theme with beautiful UI
+- ✅ REST API backend integration
+- ✅ PostgreSQL database for persistent storage
+- 🔜 User authentication (coming soon)
+- 🔜 Push notifications (coming soon)
 
-   ```bash
-   npm install
-   ```
+## 🛠️ Tech Stack
 
-2. Start the app
+- **Frontend:** React Native, Expo (~54.0.34), Expo Router, TypeScript
+- **Backend:** Node.js, Express.js
+- **State Management:** React Context API
+- **Styling:** StyleSheet with custom theme
+- **Icons:** Expo Vector Icons (Ionicons)
+- **Database:** PostgreSQL with node-postgres (pg)
 
-   ```bash
-   npx expo start
-   ```
+## 🚀 Getting Started
 
-In the output, you'll find options to open the app in a
+### Prerequisites
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Node.js (v18+)
+- npm or yarn
+- Expo CLI
+- Expo Go app (for mobile testing)
+- **PostgreSQL (v14+)** - [Download here](https://www.postgresql.org/download/)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Installation
 
-## Get a fresh project
-
-When you're ready, run:
-
+1. Clone the repository
 ```bash
-npm run reset-project
+git clone https://github.com/rabia-tru/taskify.git
+cd taskify
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Install dependencies
+```bash
+npm install
+```
 
-## Learn more
+3. **Set up PostgreSQL Database**
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+# Start PostgreSQL service (Windows: automatic, Mac/Linux: sudo systemctl start postgresql)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+# Create database
+psql -U postgres
+CREATE DATABASE taskify_db;
+\q
 
-## Join the community
+# Run database schema
+psql -U postgres -d taskify_db -f server/database/schema.sql
+```
 
-Join our community of developers creating universal apps.
+4. **Configure environment variables**
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+# Copy .env.example to .env
+cp .env.example .env
+
+# Edit .env with your database credentials
+# DB_USER=postgres
+# DB_PASSWORD=your_password
+# DB_NAME=taskify_db
+```
+
+See `server/database/setup.md` for detailed PostgreSQL setup instructions.
+
+5. Start the application
+
+**Option 1: Run both frontend and backend together**
+```bash
+npm run dev
+```
+
+**Option 2: Run separately**
+
+```bash
+# Terminal 1: Start backend
+npm run server
+
+# Terminal 2: Start Expo
+npm start
+```
+
+4. Open the app
+- Press `a` for Android emulator
+- Press `i` for iOS simulator  
+- Scan QR code with Expo Go app on your phone
+
+### 📱 Testing on Physical Device
+
+1. Find your computer's IP address:
+   - **Windows**: Run `ipconfig` and look for IPv4 Address
+   - **Mac/Linux**: Run `ifconfig` or `ip addr`
+
+2. Update `app/_context/GoalsContext.tsx`:
+   ```typescript
+   const API_URL = 'http://YOUR_IP_ADDRESS:3000';
+   // Example: 'http://192.168.1.100:3000'
+   ```
+
+3. Ensure your phone and computer are on the **same WiFi network**
+
+4. Scan the QR code from Expo Go app
+
+## 🗂️ Project Structure
+
+```
+task/
+├── app/
+│   ├── _context/          # Shared state management
+│   │   └── GoalsContext.tsx
+│   ├── components/        # Reusable components
+│   │   ├── CalendarStrip.tsx
+│   │   ├── Header.tsx
+│   │   └── TaskList.tsx
+│   ├── index.tsx          # Home screen
+│   ├── explore.tsx        # Explore screen
+│   ├── mygoals.tsx        # My Goals screen
+│   └── _layout.tsx        # Root layout with tabs
+├── server/
+│   ├── index.js           # Express API server
+│   └── README.md          # API documentation
+├── assets/                # Images and icons
+└── package.json
+```
+
+## 🔌 API Endpoints
+
+### Base URL
+- **Local**: `http://localhost:3000`
+- **Mobile**: `http://YOUR_IP:3000`
+
+### Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/tasks` | Get all tasks |
+| GET | `/tasks/:id` | Get task by ID |
+| POST | `/tasks` | Create new task |
+| PATCH | `/tasks/:id` | Update task |
+| DELETE | `/tasks/:id` | Delete task |
+
+See `server/README.md` for detailed API documentation.
+
+## 📝 Available Scripts
+
+| Script | Description |
+|--------|-------------|
+| `npm start` | Start Expo development server |
+| `npm run server` | Start Express API server |
+| `npm run dev` | Run both frontend and backend |
+| `npm run android` | Open on Android |
+| `npm run ios` | Open on iOS |
+| `npm run web` | Open in web browser |
+| `npm run lint` | Run ESLint |
+
+## 🎨 Color Scheme
+
+- **Primary**: `#FF6C22` (Orange)
+- **Background**: `#0D0E12` (Dark)
+- **Card Background**: `#1E1F25`
+- **Text Primary**: `#FFFFFF`
+- **Text Secondary**: `#7D7F88`
+- **Success**: `#4CAF50`
+
+## 🔄 State Management
+
+The app uses React Context API for state management:
+- `GoalsContext` provides tasks and CRUD operations
+- Optimistic updates for better UX
+- Fallback to local data if API fails
+- Shared state across all screens
+
+## 🚧 Future Enhancements
+
+- [ ] Add PostgreSQL database integration
+- [ ] User authentication and authorization
+- [ ] Task reminders/notifications  
+- [ ] Task categories management
+- [ ] Search and filter functionality
+- [ ] Task priority levels
+- [ ] Due date reminders
+- [ ] Dark/Light theme toggle
+- [ ] Export tasks to calendar
+- [ ] Offline support with AsyncStorage
+- [ ] Task attachments and notes
+
+## 📝 License
+
+MIT
+
+## 👨‍💻 Author
+
+Built with ❤️ by [rabia-tru](https://github.com/rabia-tru)
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome!
+
+---
+
+**Database**: PostgreSQL is now integrated! All tasks are persisted to the database. See `server/database/setup.md` for setup instructions.
